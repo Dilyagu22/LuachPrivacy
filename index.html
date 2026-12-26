@@ -85,8 +85,8 @@
      and the record all agreed with each other and none of them with the app.
      That is trap 75. Do not hand-edit a value back in; move it in the Swift.
 
-     NOTHING HERE ANIMATES. The Havdalah Sky's five motions are PENDING by the
-     owner's ruling, so what is drawn is the app's STILL frame. */
+     NOTHING HERE ANIMATES. What is drawn is the app's STILL frame; none of
+     the Havdalah Sky's motions is pending since 2026-09-02. */
 
   * { box-sizing: border-box; }
 
@@ -241,8 +241,8 @@
   }
   /* Below 45rem --star-scale is exactly 1, so every iPhone width the app
      supports — 375, 390, 402, 440 — draws the stars at the app's own point
-     sizes. Above that the app has no opinion, because no device is that wide,
-     and 59 stars over four times the area visibly thins. Two plain breakpoints
+     sizes. Above that the stars are scaled, because 59 stars over four times
+     the area visibly thins. Two plain breakpoints
      rather than a fluid clamp(): clamp(1, 100vw/720, 1.6) mixes a <number> with
      a <length>, which is invalid at computed-value time; the used width then
      falls back to auto, which on an absolutely-positioned empty element is 0px,
@@ -310,7 +310,7 @@
   .pages .here { background: var(--gold); color: var(--on-gold); }
   /* :hover inside a hover query, with an :active companion. Without the query a
      tap on iOS leaves the hover state stuck until something else is tapped — a
-     pill left gold. That is live on the deployed pages today. */
+     pill left gold. The pages before the rebuild of 2026-09-04 did that. */
   @media (hover: hover) { .pages a:hover { background: rgba(var(--ink-ch), .09); color: var(--gold); } }
   .pages a:active { background: rgba(var(--ink-ch), .09); color: var(--gold); }
 
@@ -369,6 +369,12 @@
       0 0 12px rgba(var(--sunken), .55),
       0 0 22px rgba(var(--sunken), .35);
   }
+  /* The longest word of a Russian title, «конфиденциальности», is up to 11.37
+     times its own type size wide, and below 402pt it dropped its last letters
+     onto a third line (Safari's engine at 320 to 393pt, 2026-12-25). So in Russian
+     the title follows the screen, as the pills above it do: a little over one
+     pixel smaller on a 390pt phone, the same size as before from 412pt up. */
+  html[lang="ru"] h1 { font-size: min(clamp(1.9rem, 1.35rem + 2.6vw, 2.4rem), (100vw - 2.5rem) / 11.5); }
   .sub {
     color: var(--rest-ink);   /* not --gold: gold with the same halo measures
                                  3.98 on a star core, restInk clears */
@@ -406,10 +412,10 @@
      app's washed card carries a glyph and a short label at a 3.0 floor, while
      this one carries a paragraph and a mailto at 4.5. Held flat it measures
      --ink 7.22 and a --rest-ink link 5.98.
-     THE WASH MUST SIT ON THE CARD FILL, NOT ON THE SKY. As deployed it is a
-     bare gold tint painted straight onto the page — 1.03:1 with a star behind
-     it — and it survives only because the broken document-height gradient pins
-     it to the navy top. A viewport-fixed sky makes that state reachable, so
+     THE WASH MUST SIT ON THE CARD FILL, NOT ON THE SKY. Before the rebuild of
+     2026-09-04 it was a bare gold tint painted straight onto the page — 1.03:1
+     with a star behind it — and it survived only because the broken
+     document-height gradient pinned it to the navy top. A viewport-fixed sky makes that state reachable, so
      this is a live defect being closed rather than a new risk. */
   .lede {
     background:
@@ -478,7 +484,7 @@
   }
 
   /* IN-CONTENT LINKS ARE UNDERLINED, AND THAT CLOSES A LIVE WCAG 1.4.1 FAILURE.
-     As deployed, links are gold with no underline — and gold #EFBB72 against the
+     Before the rebuild of 2026-09-04, links were gold with no underline — and gold #EFBB72 against the
      body ink measures 1.54:1, far under the 3:1 that colour alone needs before
      it may carry a link. The link ink is restInk, not gold: on the lede's warmer
      ground gold fails at every wash strength while restInk clears at 5.98. Gold
@@ -497,7 +503,7 @@
      tap and the read. A state, not motion — no transition, no keyframes. */
   section:target { border-color: var(--gold); }
 
-  /* The deployed pages have NO focus indicator at all, which is a Level AA gap
+  /* The pages before the rebuild of 2026-09-04 had NO focus indicator at all, which was a Level AA gap
      on a page with fourteen links. */
   a:focus-visible, .pages a:focus-visible {
     outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px;
@@ -517,7 +523,7 @@
   @media (forced-colors: active) { .sky { display: none; } }
 
   /* A privacy policy gets printed and PDF'd, and neither page had a print block
-     — today they would print a dark card on white paper.
+     — they would have printed a dark card on white paper.
      DELIBERATELY OMITTED: a[href]::after { content: " (" attr(href) ")" }. It is
      the standard print idiom and it would put the GitHub URLs on paper, against
      the owner's instruction that no link expose one. */
@@ -556,7 +562,7 @@
 <main data-lang="en">
 <header>
     <h1>Privacy Policy</h1>
-    <div class="sub">Luach Or · last updated 3 December 2026</div>
+    <div class="sub">Luach Or · last updated 26 December 2026</div>
   </header>
 
 <div class="lede">
@@ -572,6 +578,7 @@
     <ol>
       <li><a href="#what-the-app-stores-on-your-device">What the app stores on your device</a></li>
       <li><a href="#saving-a-copy-of-your-data">Saving a copy of your data</a></li>
+      <li><a href="#adding-a-date-to-your-calendar">Adding a date to your calendar</a></li>
       <li><a href="#location">Location</a></li>
       <li><a href="#the-internet">The internet</a></li>
       <li><a href="#analytics-advertising-and-tracking">Analytics, advertising and tracking</a></li>
@@ -609,8 +616,12 @@
   <h3>Things you enter</h3>
   <ul>
     <li><strong>Personal dates</strong> — birthdays, yahrzeits, a wedding, a
-    baby’s Hebrew naming and the rest — with the names you attach to them and,
-    where you choose it, whether the prayers are worded for a man or a woman.</li>
+    baby’s Hebrew naming and the rest — with the names you attach to them,
+    whether it was after sunset, the day of burial if you enter it for a yahrzeit
+    and, where you choose it, whether the prayers are worded for a man or a
+    woman.</li>
+    <li>Which of those dates you have added to your calendar, and through which
+    year.</li>
     <li><strong>People you save under “Loved ones”</strong>: the name you type,
     the Hebrew name if you enter one, whether the prayers are worded for a man or
     a woman, how the person is related to you if you say so, the mother’s name if
@@ -640,8 +651,12 @@
     home-screen and lock-screen widgets can draw without opening the app.</li>
     <li>If you have saved personal dates, the name and the occasion of each one
     that falls inside those sixteen days — “Sarah’s yahrzeit” — because the
-    home-screen widget shows it. One entry for each such day, and only in this
-    container.</li>
+    home-screen widget shows it — and, for the Personal Dates widget, the next
+    one coming up from each of those days, however far ahead, with its date.
+    Only in this container.</li>
+    <li>The words of the kashrut timer button in Control Center and, while a
+    wait runs, the time it ends, so the button can show them without opening
+    the app.</li>
   </ul>
 
   <p>All of this lives in the app’s own storage on your device, and in a
@@ -654,19 +669,30 @@
 <h2>Saving a copy of your data</h2>
   <p>Settings has “Save a copy of my data.” It writes a file holding your
   personal dates, your loved ones and their Hebrew names, your notes, your
-  collections, your favorites and your reading marks — and hands it to the iOS
+  collections, your favorite psalms and your reading marks — and hands it to the iOS
   share sheet, so
   <strong>you</strong> choose where it goes: another app, iCloud Drive, a
   message, or nowhere at all.</p>
-  <p>This and the printed month sheet are the two ways anything you have
-  entered can leave your device, and each happens only when you ask for it — the
-  sheet can carry your personal dates too. <strong>The app itself still sends
+  <p>This, the printed month sheet and “Add to Calendar” are the three ways
+  anything you have entered can leave your device, and each happens only when you
+  ask for it — the sheet and the calendar can carry your personal dates too.
+  <strong>The app itself still sends
   nothing anywhere.</strong> Once the file has left, what happens to it is
   governed by wherever you sent it, not by this app or by this policy — so
   treat it as you would any document containing your family’s names.</p>
   <p>“Add data from a file” reads such a file back. It only ever adds:
   nothing already on your device is changed or removed by it. Your settings are
   not in the file and are not affected.</p>
+  </section>
+
+  <section id="adding-a-date-to-your-calendar">
+<h2>Adding a date to your calendar</h2>
+  <p>“Add to Calendar” on a personal date writes that date into the calendar on
+  your device for the next ten years — its name, what it is, and its Hebrew date.
+  From there it goes wherever that calendar goes: iCloud, another account, or the
+  people you share the calendar with. Luach can add to your calendar but cannot
+  read it, so it cannot change or remove those events later; you do that in
+  Calendar.</p>
   </section>
 
   <section id="location">
@@ -729,7 +755,7 @@
 <main data-lang="ru" lang="ru" hidden>
 <header>
     <h1>Политика конфиденциальности</h1>
-    <div class="sub">Luach Or · обновлено 3 декабря 2026</div>
+    <div class="sub">Luach Or · обновлено 26 декабря 2026</div>
   </header>
 
 <div class="lede">
@@ -745,6 +771,7 @@
     <ol>
       <li><a href="#ru-what-the-app-stores-on-your-device">Что приложение хранит на вашем устройстве</a></li>
       <li><a href="#ru-saving-a-copy-of-your-data">Сохранение копии ваших данных</a></li>
+      <li><a href="#ru-adding-a-date-to-your-calendar">Добавление даты в календарь</a></li>
       <li><a href="#ru-location">Местоположение</a></li>
       <li><a href="#ru-the-internet">Интернет</a></li>
       <li><a href="#ru-analytics-advertising-and-tracking">Аналитика, реклама и отслеживание</a></li>
@@ -766,7 +793,7 @@
     ещё работает с городом по умолчанию.</li>
     <li>Какого обычая вы придерживаетесь — Израиля или диаспоры.</li>
     <li>Какого времени hавдалы вы придерживаетесь.</li>
-    <li>Язык, цветовая тема, размер текста, стиль печати и вид вкладок на iPad.</li>
+    <li>Язык, цветовая тема, размер текста, формат времени, стиль печати и вид вкладок на iPad.</li>
     <li>Какие напоминания включены и насколько заранее приходят напоминания
     о зажигании свечей и о личных датах.</li>
     <li>Настройки чтения — показывать ли иврит, транслитерацию, перевод и
@@ -782,8 +809,10 @@
   <ul>
     <li><strong>Личные даты</strong> — дни рождения, йорцайты, свадьбы,
     наречения имени ребёнку и другие — вместе с именами, которые вы к ним
-    добавляете, и, если вы это выбрали, в мужском или женском роде читаются
-    молитвы.</li>
+    добавляете, отметкой, что это было после захода солнца, днём похорон, если вы
+    указали его для йорцайта, и, если вы это выбрали, в мужском или женском роде
+    читаются молитвы.</li>
+    <li>Какие из этих дат вы добавили в свой календарь и по какой год.</li>
     <li><strong>Люди, которых вы сохраняете в «Близких»</strong>: имя, которое
     вы ввели, еврейское имя, если вы его указали, в мужском или женском роде
     читаются молитвы, кем этот человек вам приходится, если вы это указали, имя
@@ -816,8 +845,12 @@
     приложение.</li>
     <li>Если вы сохранили личные даты — имя и повод каждой из тех, что попадают
     в эти шестнадцать дней («йорцайт Сары»), чтобы домашний виджет мог их
-    показать. По одной записи на каждый такой день, и только в этом
+    показать, а для виджета «Личные даты» — ещё и ближайшую из них от каждого
+    из этих дней, как бы далеко она ни была, с её датой. Только в этом
     хранилище.</li>
+    <li>Слова на кнопке таймера кашрута в Пункте управления и, пока идёт
+    ожидание, время его окончания — чтобы кнопка могла их показать, не открывая
+    приложение.</li>
   </ul>
 
   <p>Всё это находится в собственном хранилище приложения на вашем устройстве
@@ -832,13 +865,14 @@
 <h2>Сохранение копии ваших данных</h2>
   <p>В настройках есть пункт «Сохранить копию моих данных». Он записывает файл
   с вашими личными датами, вашими близкими и их еврейскими именами, вашими
-  заметками, подборками, избранным и отметками о прочитанном — и передаёт его
+  заметками, подборками, избранными псалмами и отметками о прочитанном — и передаёт его
   в системное меню «Поделиться», так что <strong>вы</strong> сами выбираете,
   куда он отправится: в другое приложение, в iCloud Drive, в сообщение или
   никуда.</p>
-  <p>Файл экспорта и печатный лист месяца — единственные способы, которыми
-  введённые вами данные могут покинуть устройство, и каждый срабатывает только по
-  вашей просьбе; на печатный лист тоже могут попасть ваши личные даты. <strong>Само
+  <p>Файл экспорта, печатный лист месяца и «Добавить в Календарь» — единственные
+  способы, которыми введённые вами данные могут покинуть устройство, и каждый
+  срабатывает только по вашей просьбе; на печатный лист и в календарь тоже могут
+  попасть ваши личные даты. <strong>Само
   приложение по-прежнему никуда ничего не отправляет.</strong> Когда файл уже
   покинул устройство, дальнейшая его судьба определяется тем, куда вы его
   отправили, а не этим приложением и не этой политикой, — так что относитесь к
@@ -847,6 +881,16 @@
   добавляет: ничего из того, что уже есть на вашем устройстве, при этом не
   изменяется и не удаляется. Ваши настройки в файл не входят и не
   затрагиваются.</p>
+  </section>
+
+  <section id="ru-adding-a-date-to-your-calendar">
+<h2>Добавление даты в календарь</h2>
+  <p>«Добавить в Календарь» у личной даты записывает её в календарь на вашем
+  устройстве на десять лет вперёд — имя, повод и еврейскую дату. Дальше она
+  попадает туда же, куда и этот календарь: в iCloud, в другую учётную запись или к
+  людям, с которыми вы делитесь календарём. Luach может добавлять события в ваш
+  календарь, но не может его читать, поэтому не может потом изменить или удалить
+  эти события — это делается в Календаре.</p>
   </section>
 
   <section id="ru-location">
